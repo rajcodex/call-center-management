@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Call Center Dashboard</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>Call Center Dashboard</h1>
+                <p>Live simulator monitoring</p>
+            </div>
+
+            <div id="connection-status" class="status disconnected">
+                Disconnected
+            </div>
+        </header>
+
+        <section class="run-selector">
+
+            <input
+                type="text"
+                id="run-id-input"
+                placeholder="Enter simulator run ID"
+            >
+
+            <button id="connect-btn">
+                Connect
+            </button>
+
+            <button id="latest-run-btn">
+                Use Latest Run
+            </button>
+
+        </section>
+
+        <p id="current-run"></p>
+        <p id="last-updated"></p>
+
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+                <h3>Total Calls</h3>
+                <p id="total-calls">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Answered</h3>
+                <p id="answered">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Abandoned</h3>
+                <p id="abandoned">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>In Progress</h3>
+                <p id="in-progress">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Waiting</h3>
+                <p id="waiting">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>Average Wait</h3>
+                <p id="avg-wait">0 sec</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>SLA</h3>
+                <p id="sla">0%</p>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Agent Status</h2>
+
+            <div class="agent-summary">
+                <span>Available: <strong id="available">0</strong></span>
+                <span>On Call: <strong id="on-call">0</strong></span>
+                <span>Break: <strong id="break">0</strong></span>
+                <span>Offline: <strong id="offline">0</strong></span>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Agent ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="agents-table">
+                        <tr>
+                            <td colspan="3">No agents found</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Calls Waiting</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Call ID</th>
+                            <th>Caller</th>
+                            <th>Queue</th>
+                            <th>Agent</th>
+                            <th>Waiting Duration</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="waiting-table">
+                        <tr>
+                            <td colspan="5">No waiting calls</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Recent Calls</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Call ID</th>
+                            <th>Caller</th>
+                            <th>Queue</th>
+                            <th>Agent</th>
+                            <th>Outcome</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recent-table">
+                        <tr>
+                            <td colspan="5">No recent calls</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="/app.js"></script>
+
+</body>
+</html>

@@ -16,7 +16,43 @@ import java.time.Instant;
 )
 public class Agent {
 
-    @Id
+    public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getRunId() {
+		return runId;
+	}
+
+	public void setRunId(String runId) {
+		this.runId = runId;
+	}
+
+	public String getAgentId() {
+		return agentId;
+	}
+
+	public void setAgentId(String agentId) {
+		this.agentId = agentId;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public void setStatusOccurredAt(Instant statusOccurredAt) {
+		this.statusOccurredAt = statusOccurredAt;
+	}
+
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -66,5 +102,9 @@ public class Agent {
     
     public String getName() {
         return name;
+    }
+    
+    public String getStatus() {
+        return status;
     }
 }

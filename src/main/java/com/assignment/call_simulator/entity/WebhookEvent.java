@@ -38,7 +38,55 @@ public class WebhookEvent {
     protected WebhookEvent() {
     }
 
-    public WebhookEvent(
+    public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getEventId() {
+		return eventId;
+	}
+
+	public void setEventId(String eventId) {
+		this.eventId = eventId;
+	}
+
+	public String getRunId() {
+		return runId;
+	}
+
+	public void setRunId(String runId) {
+		this.runId = runId;
+	}
+
+	public String getEventType() {
+		return eventType;
+	}
+
+	public void setEventType(String eventType) {
+		this.eventType = eventType;
+	}
+
+	public Instant getOccurredAt() {
+		return occurredAt;
+	}
+
+	public void setOccurredAt(Instant occurredAt) {
+		this.occurredAt = occurredAt;
+	}
+
+	public Instant getReceivedAt() {
+		return receivedAt;
+	}
+
+	public void setReceivedAt(Instant receivedAt) {
+		this.receivedAt = receivedAt;
+	}
+
+	public WebhookEvent(
             String eventId,
             String runId,
             String eventType,

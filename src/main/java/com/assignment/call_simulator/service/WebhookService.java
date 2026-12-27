@@ -1,5 +1,5 @@
-package com.assignment.call_simulator.service;
 
+package com.assignment.call_simulator.service;
 
 import java.sql.Timestamp;
 import java.time.Instant;
@@ -34,19 +34,22 @@ public class WebhookService {
     private final JdbcTemplate jdbcTemplate;
     private final CallRepository callRepository;
     private final AgentRepository agentRepository;
+    private final DashboardSseService dashboardSseService;
 
     public WebhookService(
             ObjectMapper objectMapper,
             SignatureService signatureService,
             JdbcTemplate jdbcTemplate,
             CallRepository callRepository,
-            AgentRepository agentRepository
+            AgentRepository agentRepository,
+            DashboardSseService dashboardSseService
     ) {
         this.objectMapper = objectMapper;
         this.signatureService = signatureService;
         this.jdbcTemplate = jdbcTemplate;
         this.callRepository = callRepository;
         this.agentRepository = agentRepository;
+        this.dashboardSseService = dashboardSseService;
     }
 
     @Transactional
@@ -77,7 +80,8 @@ public class WebhookService {
         validateCommonFields(event);
         validateEventFields(event);
 
-        // 5. Atomically insert event. A duplicate returns 0 and is ignored.
+        // 5. Atomically insert event.
+        // A duplicate returns 0 and is ignored.
         int inserted = insertEventIfNew(event);
 
         if (inserted == 0) {
@@ -111,6 +115,10 @@ public class WebhookService {
                 // Already filtered above.
                 break;
         }
+
+        // 7. Notify SSE subscribers for this run.
+        // DashboardSseService sends the update after DB commit.
+        dashboardSseService.publishUpdate(event.getRunId());
     }
 
     private void validateCommonFields(WebhookRequest event) {
@@ -374,11 +382,11 @@ public class WebhookService {
         // Status is based on event time, not webhook arrival order.
         if (!occurredAt.isBefore(agent.getStatusOccurredAt())) {
 
-        	agent.updateStatus(
-        	        name != null ? name : agent.getName(),
-        	        status,
-        	        occurredAt
-        	);
+            agent.updateStatus(
+                    name != null ? name : agent.getName(),
+                    status,
+                    occurredAt
+            );
 
             agentRepository.save(agent);
         }
